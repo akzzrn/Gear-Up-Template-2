@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-[#1C1F24] text-[#F4F5F7]">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gear Up Girls | Confidence-First Driving Lessons</title>
+
+  <meta name="description" content="Gear Up Girls — confidence-first driving lessons designed to empower women behind the wheel. Intensive courses and standard lessons available." />
+  <meta property="og:title" content="Gear Up Girls | Confidence-First Driving Lessons" />
+  <meta property="og:description" content="Confidence-first driving lessons designed to empower women behind the wheel. Intensive courses + standard lessons available." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            asphalt: "#1C1F24",
+            signal: "#E10600",
+            steel: "#2E3138",
+            frost: "#F4F5F7",
+          },
+          fontFamily: {
+            sans: ['"Space Grotesk"', "sans-serif"],
+            serif: ['"DM Serif Display"', "serif"],
+            mono: ['"IBM Plex Mono"', "monospace"],
+          },
+          transitionTimingFunction: {
+            magnetic: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+            spring: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+          },
+          keyframes: {
+            scan: { "0%": { transform: "translateY(0)" }, "100%": { transform: "translateY(100%)" } },
+            dash: { to: { strokeDashoffset: "0" } },
+          },
+          animation: {
+            "spin-slow": "spin 8s linear infinite",
+            "scan-fast": "scan 2s linear infinite",
+            "dash-fast": "dash 3s linear infinite",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .noise-overlay {
+        position: fixed;
+        top: 0; left: 0; width: 100vw; height: 100vh;
+        pointer-events: none; z-index: 9999; opacity: 0.05;
+        background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+      .btn-magnetic {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .btn-magnetic:hover {
+        transform: scale(1.03) translateY(-1px);
+      }
+      .btn-magnetic::before {
+        content: "";
+        position: absolute;
+        top: 0; left: -100%; width: 100%; height: 100%;
+        background-color: rgba(255, 255, 255, 0.1);
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        z-index: 1;
+      }
+      .btn-magnetic:hover::before { left: 0; }
+      .reveal-text, .reveal-btn, .feature-card { opacity: 0; }
+    }
+  </style>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="antialiased overflow-x-hidden selection:bg-[#E10600] selection:text-white font-sans text-frost bg-asphalt">
+
+  <div class="noise-overlay"></div>
+
+  <!-- NAV -->
+  <nav id="navbar"
+    class="fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 w-[90%] max-w-6xl rounded-[2rem] px-6 py-4 flex items-center justify-between bg-transparent border border-transparent">
+    <div class="font-sans font-bold text-xl tracking-tight text-frost flex items-center gap-2">
+      <div class="w-2 h-2 rounded-full bg-signal animate-pulse"></div>
+      GEAR UP GIRLS
+    </div>
+
+    <div class="hidden md:flex items-center gap-8 font-mono text-sm">
+      <a href="#how-it-works" class="hover:text-signal transition-colors hover:-translate-y-[1px] block duration-300">How it works</a>
+      <a href="#intensive" class="hover:text-signal transition-colors hover:-translate-y-[1px] block duration-300">Intensive courses</a>
+      <a href="#prices" class="hover:text-signal transition-colors hover:-translate-y-[1px] block duration-300">Prices</a>
+      <a href="#contact" class="bg-signal text-frost px-6 py-3 rounded-full font-sans font-bold text-sm tracking-wide btn-magnetic uppercase inline-flex items-center gap-2">
+        Book a lesson <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+
+    <button id="mobile-menu-btn" class="md:hidden text-frost" aria-label="Open menu">
+      <i data-lucide="menu"></i>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="relative h-[100dvh] w-full flex items-end pb-24 px-6 md:px-12 lg:px-24">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1542282088-fe8426682b8f?q=80&w=2574&auto=format&fit=crop"
+        alt="Car dashboard lights at night"
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-asphalt via-asphalt/80 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl">
+      <p class="font-mono text-signal text-sm mb-6 uppercase tracking-[0.2em] reveal-text">
+        Now taking bookings
+      </p>
+
+      <h1 class="font-sans text-5xl md:text-7xl font-bold tracking-tight text-frost mb-2 reveal-text">
+        Master the
+      </h1>
+      <h2 class="font-serif italic text-6xl md:text-9xl text-frost leading-[0.9] mb-8 reveal-text">
+        Road with confidence.
+      </h2>
+
+      <p class="font-mono text-frost/70 max-w-xl mb-10 leading-relaxed reveal-text">
+        Gear Up Girls is confidence-first driving tuition designed to help women feel calm, capable,
+        and fully in control — from first lesson to test day and beyond.
+      </p>
+
+      <div class="reveal-btn flex flex-col sm:flex-row gap-4">
+        <a href="#contact"
+          class="bg-signal text-frost px-8 py-4 rounded-full font-sans font-bold text-lg tracking-wide btn-magnetic uppercase inline-flex items-center justify-center gap-3">
+          Book your first lesson <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+
+        <a href="#prices"
+          class="border border-frost/20 text-frost px-8 py-4 rounded-full font-sans font-bold text-lg tracking-wide btn-magnetic uppercase inline-flex items-center justify-center gap-3">
+          View prices <i data-lucide="pound-sterling" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS / FEATURES -->
+  <section class="py-32 px-6 md:px-12 lg:px-24 bg-asphalt" id="how-it-works">
+    <div class="max-w-7xl mx-auto mb-14">
+      <h2 class="font-sans text-4xl md:text-5xl font-bold text-frost mb-4">How it works</h2>
+      <p class="font-mono text-frost/60 max-w-2xl">
+        We keep it simple: build comfort, sharpen skill, then drive independently — with patient coaching every step.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto" id="feature-container">
+
+      <!-- Feature 1 (Shuffler) -->
+      <div class="feature-card bg-steel border border-frost/10 rounded-[2rem] p-8 shadow-2xl relative overflow-hidden flex flex-col justify-between h-[420px]">
+        <div>
+          <div class="flex items-center gap-3 mb-4 text-frost/50 font-mono text-xs uppercase">
+            <i data-lucide="heart-handshake" class="w-4 h-4 text-signal"></i> Focus 01
+          </div>
+          <h3 class="font-sans text-2xl font-bold text-frost">Confidence-first coaching</h3>
+          <p class="font-mono text-frost/60 text-sm mt-3 leading-relaxed">
+            If you feel nervous, you’re not alone. We build calm routines that make driving feel manageable.
+          </p>
+        </div>
+        <div class="relative h-32 w-full mt-6" id="shuffler-container"></div>
+      </div>
+
+      <!-- Feature 2 (Typewriter) -->
+      <div class="feature-card bg-steel border border-frost/10 rounded-[2rem] p-8 shadow-2xl relative overflow-hidden flex flex-col justify-between h-[420px]">
+        <div>
+          <div class="flex items-center gap-3 mb-4 text-frost/50 font-mono text-xs uppercase">
+            <i data-lucide="sparkles" class="w-4 h-4 text-signal"></i> Focus 02
+          </div>
+          <h3 class="font-sans text-2xl font-bold text-frost">Clear, structured lessons</h3>
+          <p class="font-mono text-frost/60 text-sm mt-3 leading-relaxed">
+            Each session has a plan. You’ll know what you’re learning and what comes next.
+          </p>
+        </div>
+
+        <div class="bg-asphalt rounded-xl p-4 font-mono text-xs text-frost/80 h-32 relative mt-6">
+          <div class="absolute top-2 right-2 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 bg-signal rounded-full animate-pulse"></span>
+            <span class="text-[10px] text-signal uppercase tracking-widest">Coach notes</span>
+          </div>
+          <p class="mt-4 leading-relaxed">
+            <span id="typewriter-text"></span><span class="inline-block w-2 h-3 bg-frost ml-1 animate-pulse"></span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature 3 (Grid) -->
+      <div class="feature-card bg-steel border border-frost/10 rounded-[2rem] p-8 shadow-2xl relative overflow-hidden flex flex-col justify-between h-[420px]">
+        <div>
+          <div class="flex items-center gap-3 mb-4 text-frost/50 font-mono text-xs uppercase">
+            <i data-lucide="map" class="w-4 h-4 text-signal"></i> Focus 03
+          </div>
+          <h3 class="font-sans text-2xl font-bold text-frost">Real-road confidence</h3>
+          <p class="font-mono text-frost/60 text-sm mt-3 leading-relaxed">
+            Junctions, roundabouts, parking, motorways — we practise what you’ll actually face.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 font-mono text-xs text-center text-frost/40 mt-6">
+          <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+
+          <script>
+            for (let i = 0; i < 14; i++) {
+              const isSelected = i === 9;
+              document.write(`
+                <div class="h-8 rounded-md border border-frost/5 flex items-center justify-center transition-all duration-300 ${isSelected ? "bg-signal/20 border-signal text-signal" : "bg-asphalt"}">
+                  ${isSelected ? '<i data-lucide="circle-dot" class="w-3 h-3 animate-pulse"></i>' : ""}
+                </div>
+              `);
+            }
+          </script>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section id="philosophy-container" class="relative py-40 px-6 md:px-12 lg:px-24 flex items-center justify-center text-center overflow-hidden">
+    <div class="absolute inset-0 z-0 opacity-10">
+      <img
+        src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=2070&auto=format&fit=crop"
+        alt="Highway motion blur"
+        class="w-full h-full object-cover grayscale"
+        loading="lazy"
+      />
+    </div>
+
+    <div class="relative z-10 max-w-4xl">
+      <p class="font-mono text-frost/60 text-sm md:text-base uppercase tracking-widest mb-6">
+        Most driving schools focus on: passing the test.
+      </p>
+      <p class="font-mono text-signal text-sm md:text-base uppercase tracking-widest mb-6">
+        We focus on:
+      </p>
+      <h2 class="font-serif italic text-5xl md:text-7xl lg:text-8xl text-frost leading-[1.1]">
+        <span class="manifesto-word inline-block mr-[0.25em]">calm</span>
+        <span class="manifesto-word inline-block mr-[0.25em]">confidence</span>
+        <span class="manifesto-word inline-block mr-[0.25em]">on</span>
+        <span class="manifesto-word inline-block mr-[0.25em]">every</span>
+        <span class="manifesto-word inline-block mr-[0.25em]">road.</span>
+      </h2>
+    </div>
+  </section>
+
+  <!-- PROGRAM STACK (keeps your pinned scroll + animations, but friendlier copy) -->
+  <section id="intensive" class="bg-asphalt relative">
+
+    <div class="program-card h-[100dvh] w-full flex items-center justify-center sticky top-0 p-6 md:p-12">
+      <div class="w-full max-w-6xl bg-steel border border-frost/10 rounded-[3rem] p-12 lg:p-24 shadow-2xl flex flex-col lg:flex-row items-center gap-16 relative overflow-hidden">
+        <div class="absolute right-[-10%] opacity-5">
+          <i data-lucide="circle-dot" class="w-[600px] h-[600px] text-frost animate-spin-slow"></i>
+        </div>
+
+        <div class="flex-1 relative z-10">
+          <div class="font-mono text-signal text-8xl md:text-9xl font-bold opacity-20 mb-[-40px] tracking-tighter">01</div>
+          <h3 class="font-sans text-4xl md:text-5xl font-bold text-frost mb-6">Get comfortable fast</h3>
+          <p class="font-mono text-frost/70 text-lg leading-relaxed max-w-md">
+            We start with the basics: steering, pedals, mirrors and moving off smoothly — no rush, no pressure.
+          </p>
+        </div>
+
+        <div class="flex-1 w-full h-64 lg:h-[400px] bg-asphalt rounded-[2rem] border border-frost/10 flex items-center justify-center relative overflow-hidden z-10">
+          <div class="w-32 h-32 border-4 border-signal rounded-full border-t-transparent animate-spin"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="program-card h-[100dvh] w-full flex items-center justify-center sticky top-0 p-6 md:p-12">
+      <div class="w-full max-w-6xl bg-steel border border-frost/10 rounded-[3rem] p-12 lg:p-24 shadow-2xl flex flex-col lg:flex-row items-center gap-16 relative overflow-hidden">
+        <div class="absolute right-[-10%] opacity-5">
+          <i data-lucide="circle-dot" class="w-[600px] h-[600px] text-frost animate-pulse"></i>
+        </div>
+
+        <div class="flex-1 relative z-10">
+          <div class="font-mono text-signal text-8xl md:text-9xl font-bold opacity-20 mb-[-40px] tracking-tighter">02</div>
+          <h3 class="font-sans text-4xl md:text-5xl font-bold text-frost mb-6">Build real-road skill</h3>
+          <p class="font-mono text-frost/70 text-lg leading-relaxed max-w-md">
+            We practise junctions, roundabouts, lane discipline and parking — at a pace that suits you.
+          </p>
+        </div>
+
+        <div class="flex-1 w-full h-64 lg:h-[400px] bg-asphalt rounded-[2rem] border border-frost/10 flex flex-col relative overflow-hidden z-10">
+          <div class="w-full h-1 bg-signal absolute top-0 z-20 animate-[scan_2s_linear_infinite]"></div>
+          <div class="w-full h-full grid grid-cols-6 grid-rows-6 gap-2 p-4 opacity-20">
+            <div class="bg-frost rounded-sm col-span-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="program-card h-[100dvh] w-full flex items-center justify-center sticky top-0 p-6 md:p-12">
+      <div class="w-full max-w-6xl bg-steel border border-frost/10 rounded-[3rem] p-12 lg:p-24 shadow-2xl flex flex-col lg:flex-row items-center gap-16 relative overflow-hidden">
+        <div class="absolute right-[-10%] opacity-5">
+          <i data-lucide="circle-dot" class="w-[600px] h-[600px] text-frost animate-ping"></i>
+        </div>
+
+        <div class="flex-1 relative z-10">
+          <div class="font-mono text-signal text-8xl md:text-9xl font-bold opacity-20 mb-[-40px] tracking-tighter">03</div>
+          <h3 class="font-sans text-4xl md:text-5xl font-bold text-frost mb-6">Feel test-ready</h3>
+          <p class="font-mono text-frost/70 text-lg leading-relaxed max-w-md">
+            We polish the details, fix the weak spots, and build consistency — so you drive with confidence on test day.
+          </p>
+        </div>
+
+        <div class="flex-1 w-full h-64 lg:h-[400px] bg-asphalt rounded-[2rem] border border-frost/10 flex items-center justify-center relative overflow-hidden z-10">
+          <svg class="w-full h-32 px-12 text-signal" viewBox="0 0 100 20" preserveAspectRatio="none">
+            <path d="M0,10 L20,10 L30,0 L40,20 L50,10 L100,10"
+              fill="none" stroke="currentColor" stroke-width="2"
+              stroke-dasharray="100" stroke-dashoffset="100"
+              class="animate-[dash_3s_linear_infinite]"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES (UPDATED TO YOUR EXACT LIST) -->
+  <section id="prices" class="py-32 px-6 md:px-12 lg:px-24 bg-asphalt">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-sans text-4xl md:text-5xl font-bold text-frost mb-4">Prices</h2>
+        <p class="font-mono text-frost/50">Simple pricing — choose what suits you.</p>
+      </div>
+
+      <!-- Intensive Courses -->
+      <div class="mb-10">
+        <div class="flex items-center justify-between flex-wrap gap-4">
+          <h3 class="font-sans text-2xl md:text-3xl font-bold text-frost">Intensive courses</h3>
+          <div class="font-mono text-xs text-frost/60 border border-frost/10 bg-steel/40 px-4 py-2 rounded-full">
+            Best for fast progress • Fixed hours over set days
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+        <!-- 10h -->
+        <div class="bg-steel border border-frost/10 rounded-[2rem] p-8 shadow-2xl">
+          <div class="font-mono text-xs text-frost/50 uppercase tracking-widest mb-3">10 hours • 3 days</div>
+          <div class="font-sans text-2xl font-bold text-frost mb-3">10 Hour Intensive</div>
+          <div class="font-mono text-4xl text-frost">£350</div>
+          <div class="mt-6 font-mono text-sm text-frost/60">
+            Great for refreshing skills or pushing past a plateau.
+          </div>
+        </div>
+
+        <!-- 14h (highlight / recommended) -->
+        <div class="bg-[#15171B] border-2 border-signal rounded-[2.5rem] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative">
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-signal text-white font-mono text-xs px-4 py-1 rounded-full uppercase tracking-widest">
+            Most popular
+          </div>
+          <div class="font-mono text-xs text-frost/50 uppercase tracking-widest mb-3">14 hours • 4 days</div>
+          <div class="font-sans text-2xl font-bold text-frost mb-3">14 Hour Intensive</div>
+          <div class="font-mono text-5xl text-signal">£490</div>
+          <div class="mt-6 font-mono text-sm text-frost/60">
+            A balanced intensive — steady confidence building + strong test preparation.
+          </div>
+        </div>
+
+        <!-- 25h -->
+        <div class="bg-steel border border-frost/10 rounded-[2rem] p-8 shadow-2xl">
+          <div class="font-mono text-xs text-frost/50 uppercase tracking-widest mb-3">25 hours • 5 days</div>
+          <div class="font-sans text-2xl font-bold text-frost mb-3">25 Hour Intensive</div>
+          <div class="font-mono text-4xl text-frost">£1000</div>
+          <div class="mt-6 font-mono text-sm text-frost/60">
+            Ideal if you want more time on real roads + manoeuvres.
+          </div>
+        </div>
+
+        <!-- 30h -->
+        <div class="bg-steel border border-frost/10 rounded-[2rem] p-8 shadow-2xl">
+          <div class="font-mono text-xs text-frost/50 uppercase tracking-widest mb-3">30 hours • 7 days</div>
+          <div class="font-sans text-2xl font-bold text-frost mb-3">30 Hour Intensive</div>
+          <div class="font-mono text-4xl text-frost">£1200</div>
+          <div class="mt-6 font-mono text-sm text-frost/60">
+            Full confidence build — perfect from early stage to test-ready.
+          </div>
+        </div>
+      </div>
+
+      <!-- Standard Lessons -->
+      <div class="bg-steel border border-frost/10 rounded-[2rem] p-10 shadow-2xl">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div>
+            <h3 class="font-sans text-2xl md:text-3xl font-bold text-frost mb-2">Standard lessons</h3>
+            <p class="font-mono text-frost/60 text-sm max-w-2xl">
+              Prefer weekly lessons? No problem — choose standard, refresher, or motorway confidence sessions.
+            </p>
+          </div>
+
+          <a href="#contact" class="bg-signal text-frost px-8 py-4 rounded-full font-sans font-bold text-base tracking-wide btn-magnetic uppercase inline-flex items-center justify-center gap-3">
+            Enquire & book <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mt-10">
+          <div class="bg-asphalt border border-frost/10 rounded-[2rem] p-6">
+            <div class="font-mono text-xs text-frost/50 uppercase tracking-widest mb-2">Standard lessons</div>
+            <div class="font-sans text-xl font-bold text-frost mb-2">Auto / Manual</div>
+            <div class="font-mono text-4xl text-frost">£35 <span class="text-base text-frost/50">per hour</span></div>
+          </div>
+
+          <div class="bg-asphalt border border-frost/10 rounded-[2rem] p-6">
+            <div class="font-mono text-xs text-frost/50 uppercase tracking-widest mb-2">Confidence sessions</div>
+            <div class="font-sans text-xl font-bold text-frost mb-2">Refresher / Motorways</div>
+            <div class="font-mono text-4xl text-frost">£40 <span class="text-base text-frost/50">per hour</span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="font-mono text-xs text-frost/40 mt-8">
+        Tip: If you’re unsure which option fits, message us and we’ll recommend the best route for you.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-28 px-6 md:px-12 lg:px-24 bg-asphalt">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 items-start">
+      <div>
+        <h2 class="font-sans text-4xl md:text-5xl font-bold text-frost mb-4">Book a lesson</h2>
+        <p class="font-mono text-frost/60 max-w-xl">
+          Send a quick message with your availability and whether you want standard lessons or an intensive course.
+        </p>
+
+        <div class="mt-10 space-y-4 font-mono text-sm text-frost/60">
+          <div class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4 text-signal"></i> hello@gearupgirls.com</div>
+          <div class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 text-signal"></i> +44 (0) 7000 000000</div>
+        </div>
+      </div>
+
+      <form class="bg-steel border border-frost/10 rounded-[2rem] p-8 shadow-2xl">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="font-mono text-xs text-frost/60 uppercase tracking-widest">Name</label>
+            <input class="mt-2 w-full bg-asphalt border border-frost/10 rounded-xl px-4 py-3 text-frost outline-none focus:border-signal" placeholder="Your name" />
+          </div>
+          <div>
+            <label class="font-mono text-xs text-frost/60 uppercase tracking-widest">Phone</label>
+            <input class="mt-2 w-full bg-asphalt border border-frost/10 rounded-xl px-4 py-3 text-frost outline-none focus:border-signal" placeholder="Your number" />
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <label class="font-mono text-xs text-frost/60 uppercase tracking-widest">What are you looking for?</label>
+          <select class="mt-2 w-full bg-asphalt border border-frost/10 rounded-xl px-4 py-3 text-frost outline-none focus:border-signal">
+            <option>Standard lessons (£35/hr)</option>
+            <option>Refresher / Motorway (£40/hr)</option>
+            <option>10 Hour Intensive (£350)</option>
+            <option>14 Hour Intensive (£490)</option>
+            <option>25 Hour Intensive (£1000)</option>
+            <option>30 Hour Intensive (£1200)</option>
+          </select>
+        </div>
+
+        <div class="mt-4">
+          <label class="font-mono text-xs text-frost/60 uppercase tracking-widest">Message</label>
+          <textarea class="mt-2 w-full bg-asphalt border border-frost/10 rounded-xl px-4 py-3 text-frost outline-none focus:border-signal min-h-[120px]"
+            placeholder="Tell us your availability + what you need help with."></textarea>
+        </div>
+
+        <button type="button"
+          class="mt-6 w-full bg-signal text-frost py-4 rounded-full font-sans font-bold btn-magnetic uppercase inline-flex items-center justify-center gap-3">
+          Send enquiry <i data-lucide="send" class="w-5 h-5"></i>
+        </button>
+
+        <p class="mt-4 font-mono text-xs text-frost/40">
+          (This form is visual only — connect it to email/WhatsApp when you’re ready.)
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#0A0B0D] rounded-t-[4rem] mt-10 px-6 md:px-12 lg:px-24 py-20 relative border-t border-frost/5 z-20">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div class="lg:col-span-2">
+        <div class="font-sans font-bold text-2xl tracking-tight text-frost flex items-center gap-2 mb-4">
+          GEAR UP GIRLS
+        </div>
+        <p class="font-mono text-frost/50 text-sm max-w-sm">
+          Confidence-first driving lessons designed to empower women behind the wheel.
+        </p>
+        <div class="mt-8 flex items-center gap-3 font-mono text-xs text-green-500 uppercase tracking-widest border border-green-500/20 bg-green-500/5 px-4 py-2 rounded-full inline-flex">
+          <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+          Taking bookings
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-sans font-bold text-frost mb-6">Explore</h4>
+        <ul class="space-y-4 font-mono text-sm text-frost/60">
+          <li><a href="#how-it-works" class="hover:text-signal transition-colors">How it works</a></li>
+          <li><a href="#intensive" class="hover:text-signal transition-colors">Intensive courses</a></li>
+          <li><a href="#prices" class="hover:text-signal transition-colors">Prices</a></li>
+          <li><a href="#contact" class="hover:text-signal transition-colors">Book</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-sans font-bold text-frost mb-6">Contact</h4>
+        <ul class="space-y-4 font-mono text-sm text-frost/60">
+          <li>hello@gearupgirls.com</li>
+          <li>+44 (0) 7000 000000</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Icons
+    lucide.createIcons();
+
+    // Navbar glass effect
+    const nav = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        nav.classList.add("bg-asphalt/80", "backdrop-blur-xl", "border-steel/50");
+        nav.classList.remove("bg-transparent", "border-transparent");
+      } else {
+        nav.classList.remove("bg-asphalt/80", "backdrop-blur-xl", "border-steel/50");
+        nav.classList.add("bg-transparent", "border-transparent");
+      }
+    });
+
+    // Shuffler (friendlier labels)
+    const shufflerLabels = ["Calm nerves", "Mirror routines", "Junction confidence"];
+    const shufflerContainer = document.getElementById("shuffler-container");
+
+    function renderShuffler() {
+      shufflerContainer.innerHTML = "";
+      shufflerLabels.forEach((label, i) => {
+        const el = document.createElement("div");
+        el.className =
+          "absolute w-full bg-asphalt border border-frost/10 rounded-xl p-4 font-mono text-sm text-frost transition-all duration-700 ease-spring";
+        el.style.top = `${i * 15}px`;
+        el.style.transform = `scale(${1 - i * 0.05})`;
+        el.style.opacity = 1 - i * 0.2;
+        el.style.zIndex = 3 - i;
+        el.innerText = label;
+        shufflerContainer.appendChild(el);
+      });
+    }
+    renderShuffler();
+    setInterval(() => {
+      const last = shufflerLabels.pop();
+      shufflerLabels.unshift(last);
+      renderShuffler();
+    }, 3000);
+
+    // Typewriter (friendlier coach notes)
+    const fullText =
+      "Great start. Mirrors checked… speed steady… lovely clutch control. Next: roundabout approach, nice and calm.";
+    const typeEl = document.getElementById("typewriter-text");
+    let typeIndex = 0;
+    setInterval(() => {
+      typeEl.innerText = fullText.slice(0, typeIndex);
+      typeIndex++;
+      if (typeIndex > fullText.length + 20) typeIndex = 0;
+    }, 45);
+
+    // GSAP
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.fromTo(
+      ".reveal-text",
+      { y: 40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1.2, stagger: 0.08, ease: "power3.out", delay: 0.2 }
+    );
+    gsap.fromTo(
+      ".reveal-btn",
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 1 }
+    );
+
+    gsap.fromTo(
+      ".feature-card",
+      { y: 50, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "power3.out",
+        scrollTrigger: { trigger: "#feature-container", start: "top 75%" },
+      }
+    );
+
+    const words = gsap.utils.toArray(".manifesto-word");
+    gsap.fromTo(
+      words,
+      { opacity: 0.1, color: "#F4F5F7" },
+      {
+        opacity: 1,
+        color: (i) => (i === 1 ? "#E10600" : "#F4F5F7"),
+        textShadow: (i) => (i === 1 ? "0 0 20px rgba(225, 6, 0, 0.45)" : "none"),
+        stagger: 0.1,
+        ease: "power2.inOut",
+        scrollTrigger: {
+          trigger: "#philosophy-container",
+          start: "top 60%",
+          end: "bottom 80%",
+          scrub: true,
+        },
+      }
+    );
+
+    const cards = gsap.utils.toArray(".program-card");
+    cards.forEach((card, i) => {
+      if (i === cards.length - 1) return;
+      ScrollTrigger.create({
+        trigger: card,
+        start: "top top",
+        end: "+=100%",
+        pin: true,
+        pinSpacing: false,
+        animation: gsap.to(card, {
+          scale: 0.9,
+          opacity: 0.5,
+          filter: "blur(20px)",
+          ease: "none",
+        }),
+        scrub: true,
+      });
+    });
+  </script>
+</body>
+</html>
